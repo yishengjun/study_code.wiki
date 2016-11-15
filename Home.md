@@ -36,6 +36,7 @@ void reverse(Node **head)
 Node *Merge(Node *head1, Node *head2)
 {
 	Node *head = NULL;
+	Node *p = NULL;
 	Node *p1 = NULL; 
 	Node *p2 = NULL;
 
@@ -43,6 +44,55 @@ Node *Merge(Node *head1, Node *head2)
 	{
 		return head2;
 	}
+
+	if (head2 == NULL)
+	{
+		return head1;
+	}
+
+	p1 = head1;
+	p2 = head2;
+
+	if (p1->data < p2->data)
+	{
+		head = p1;
+		p1 = p1->next;
+	}
+	else
+	{
+		head = p2;
+		p2 = p2->next;
+	}
+
+	p = head;
+
+	while (p1 && p2)
+	{
+		if (p1->data < p2->data)
+		{
+			p->next = p1;
+			p = p1;
+			p1 = p1->next;
+		}
+		else
+		{
+			p->next = p2;
+			p = p2;
+			p2 = p2->next;
+		}
+	}
+
+	if (p1)
+	{
+		p->next = p1;
+	}
+
+	if (p2)
+	{
+		p->next = p2;
+	}
+
+	return head;
 	
 }
 
