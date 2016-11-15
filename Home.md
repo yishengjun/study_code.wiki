@@ -136,7 +136,7 @@ bool CheckCircle(Node *head)
 	}
 
 	Node *slow = head;
-	Node *fast  = head->next;
+	Node *fast  = head;
 
 	while (fast && fast->next)
 	{
